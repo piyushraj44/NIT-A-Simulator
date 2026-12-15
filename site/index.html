@@ -33,7 +33,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 #places button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;min-height:40px}
 #places button:hover,#places button:focus-visible{background:rgba(255,255,255,.1)}
 #places small{color:var(--dim);display:block;font-size:12px}
-#mapbox{left:50%;top:50%;transform:translate(-50%,-50%);padding:10px;width:min(92vw,86vh);}
+#mapbox{left:50%;top:50%;transform:translate(-50%,-50%);padding:10px;width:min(92vw,max(180px,calc((100dvh - 132px) * 1856 / 1984)));max-height:calc(100dvh - 24px);overflow:auto}
 #maphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 #maphead h2{font:inherit;font-weight:800;margin:0}
 #mapClose{background:var(--pan);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px}
@@ -142,13 +142,13 @@ button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:2px 
 #launch #go2{background:transparent;border:0;padding:8px 0;color:#fff;font-size:14px}
 #track{margin:16px 0 6px;height:3px;background:#ffffff28;width:min(340px,100%)}#track div{height:100%;background:var(--acc);transition:width .25s;width:0}
 #status{margin:0;color:#d0d6df}#guide{margin-top:14px;max-width:540px;color:#cbd3df;font-size:13px}#guide[open]{background:#0d1520;padding:16px;border-radius:8px;position:absolute;bottom:4vh;right:4vw;width:90vw;max-height:85vh;overflow:auto}
-body:has(#intro.show) :is(#tools,#hud,#touch,#cross,#bar,#playPrompt),body:has(dialog[open]) :is(#tools,#touch,#bar,#cross){display:none!important}
+body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#playPrompt,#terrain,#ticker),body:has(#mapbox.show) #toast,body:has(dialog[open]) :is(#tools,#touch,#bar,#cross){display:none!important}
 #tools{max-width:75vw;gap:4px;z-index:3;background:#090f19de;padding:5px;border-radius:10px}
 #tools button,#tools select{padding:9px 12px;border:0;font-size:13px;background:transparent}#tools button.on,#tools #bFest.on{background:#283548;color:var(--acc)}
 #tools:not(.more) :is(#bPhoto,#bShare,#bFest,#bNight,#bTex,#bTour,select){display:none}
 #hud,#bar,#gHud,#gHelp,#gMsg,.panel,#gStart,#gOver,#toast{background:#0c121ef2;border-radius:10px;border:1px solid #ffffff26;box-shadow:0 12px 40px #0003}
 #hud{padding:11px 16px;border-left:3px solid var(--acc);max-width:24vw}#hud b{letter-spacing:.035em}#pos{display:none}#bar{opacity:.3;transition:opacity .2s}#bar:hover,#bar.reveal{opacity:1}
-#games,#mapbox,#places,#gStart,#gOver{z-index:6}#games h2,#club h2,#gTitle,#gOverT{font:900 italic 30px/1.15 Arial,sans-serif;letter-spacing:-1.3px;margin:5px 0 13px}
+#games,#places,#gStart,#gOver{z-index:6}#mapbox{z-index:8}#games h2,#club h2,#gTitle,#gOverT{font:900 italic 30px/1.15 Arial,sans-serif;letter-spacing:-1.3px;margin:5px 0 13px}
 #gList{counter-reset:item}#gList button{counter-increment:item;padding:14px}#gList button:before{content:'0' counter(item);font:800 11px monospace;color:var(--acc);display:block;margin-bottom:13px}
 #club{border:1px solid #ffffff25;color:white;background:#0c131ffb;border-radius:16px;width:min(570px,96vw);max-height:92dvh;overflow:auto;padding:24px;box-shadow:0 24px 120px #0008}
 #club::backdrop{background:#070b1599;backdrop-filter:blur(5px)}
@@ -207,7 +207,7 @@ body:has(#intro.show) :is(#tools,#hud,#touch,#cross,#bar,#playPrompt),body:has(d
   <select id="dist" aria-label="View distance"><option value="160">Near view</option><option value="256">Medium view</option><option value="384">Far view</option></select>
 </div>
 <div id="places" class="panel"></div>
-<div id="mapbox" class="panel" role="region" aria-labelledby="mapTitle"><header id="maphead"><h2 id="mapTitle">Campus map</h2><button id="mapClose" type="button">Close</button></header><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Click anywhere on the map to fly there. Press M to close.</div></div>
+<div id="mapbox" class="panel" role="region" aria-labelledby="mapTitle"><header id="maphead"><h2 id="mapTitle">Campus map</h2><button id="mapClose" type="button">Close</button></header><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Choose a spot to fly there.</div></div>
 <div id="intro" class="panel show">
 <div class="brand"><svg width="38" height="30" viewBox="0 0 38 30" fill="currentColor"><path d="M0 28 10 2h7L7 28zm11 0L21 2h7L18 28zm11 0L32 2h6L28 28z"/></svg> NIT AGARTALA <i></i> WINTER SERIES</div>
 <h1>AFTER<br><em>HOURS</em></h1>
@@ -932,7 +932,11 @@ function showIntro(v){if(v&&started)$('tag').textContent='Resume your session or
 function toggleFly(){player.fly=!player.fly;player.v.set(0,0,0);if(player.fly)player.p.y+=EYE;else player.p.y-=EYE;$('bFly').textContent=player.fly?'Flying':'Walking';$('bFly').classList.toggle('on',player.fly)}
 function toggleNight(){tod=(tod+1)%TIMES.length;applyTime()}
 window.nitaView=(x,y,z,yaw=0,pitch=0,fly=true,t)=>{if(fly!==player.fly)toggleFly();player.p.set(x,y,z);player.v.set(0,0,0);player.yaw=yaw;player.pitch=pitch;if(t!=null){tod=t;applyTime()}started=true;showIntro(false);closePanels()};
-function dismissMap(){closePanels();$('bMap').focus()}
+function dismissMap(){
+  closePanels();
+  const trigger=$('bMap');trigger.focus();
+  if(document.activeElement!==trigger)$('minibarToggle')?.focus();
+}
 function toggleMap(){
   if($('mapbox').classList.contains('show')){dismissMap();return}
   closePanels();
