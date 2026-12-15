@@ -143,18 +143,24 @@ button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:2px 
 #track{margin:16px 0 6px;height:3px;background:#ffffff28;width:min(340px,100%)}#track div{height:100%;background:var(--acc);transition:width .25s;width:0}
 #status{margin:0;color:#d0d6df}#guide{margin-top:14px;max-width:540px;color:#cbd3df;font-size:13px}#guide[open]{background:#0d1520;padding:16px;border-radius:8px;position:absolute;bottom:4vh;right:4vw;width:90vw;max-height:85vh;overflow:auto}
 body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#playPrompt,#terrain,#ticker),body:has(#mapbox.show) #toast,body:has(dialog[open]) :is(#tools,#touch,#bar,#cross){display:none!important}
-#minibar{position:fixed;top:12px;right:12px;z-index:3;display:flex;align-items:flex-start;gap:6px;max-width:75vw}
+#minibar{position:fixed;top:12px;right:12px;z-index:3;display:flex;align-items:flex-start;gap:6px;max-width:75vw;pointer-events:none}
+#minibar>*{pointer-events:auto}
 #tools{position:static;max-width:none;gap:4px;background:#090f19de;padding:5px;border-radius:10px}
+#places{left:auto;right:0;top:calc(100% + 8px)}
 #minibarToggle{order:1;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 11px;background:#101721f5;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:700 13px "Segoe UI",Arial,sans-serif}
 #minibarToggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
 #minibarToggle[aria-expanded="false"]::after{transform:rotate(135deg)}
 #minibarToggle:hover{color:var(--acc);border-color:var(--acc)}
-#tools[hidden],#bar[hidden],body.clean #minibar,body:has(:is(#intro,#mapbox,#games,#gStart,#gOver).show,dialog[open]) #minibarToggle{display:none}
+#tools[hidden],#bar[hidden],body.clean #minibarToggle,body:has(:is(#intro,#mapbox,#gStart,#gOver).show,dialog[open]) #minibarToggle{display:none}
 #tools button,#tools select{padding:9px 12px;border:0;font-size:13px;background:transparent}#tools button.on,#tools #bFest.on{background:#283548;color:var(--acc)}
 #tools:not(.more) :is(#bPhoto,#bShare,#bFest,#bNight,#bTex,#bTour,select){display:none}
 #hud,#bar,#gHud,#gHelp,#gMsg,.panel,#gStart,#gOver,#toast{background:#0c121ef2;border-radius:10px;border:1px solid #ffffff26;box-shadow:0 12px 40px #0003}
 #hud{padding:11px 16px;border-left:3px solid var(--acc);max-width:24vw}#hud b{letter-spacing:.035em}#pos{display:none}#bar{opacity:.3;transition:opacity .2s}#bar:hover,#bar.reveal{opacity:1}
 #games,#places,#gStart,#gOver{z-index:6}#mapbox{z-index:8}#games h2,#club h2,#gTitle,#gOverT{font:900 italic 30px/1.15 Arial,sans-serif;letter-spacing:-1.3px;margin:5px 0 13px}
+.gamesHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.gamesHeader button{flex:none}
+#gamesClose{min-height:44px}
+body:has(#games.show) #minibar{display:none}
 #gList{counter-reset:item}#gList button{counter-increment:item;padding:14px}#gList button:before{content:'0' counter(item);font:800 11px monospace;color:var(--acc);display:block;margin-bottom:13px}
 #club{border:1px solid #ffffff25;color:white;background:#0c131ffb;border-radius:16px;width:min(570px,96vw);max-height:92dvh;overflow:auto;padding:24px;box-shadow:0 24px 120px #0008}
 #club::backdrop{background:#070b1599;backdrop-filter:blur(5px)}
@@ -167,7 +173,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
 #club button:hover,#tools button:hover,#launch button:enabled:hover,.panel button:hover,#gList button:hover{background:#fff!important;color:#121822!important}
 #ticker,#terrain{position:fixed;left:50%;transform:translateX(-50%);bottom:15%;padding:10px 18px;background:#0b111fee;border-radius:6px;z-index:12;text-align:center;pointer-events:none;letter-spacing:.5px}#terrain{top:25%;bottom:auto}
 #club footer{color:var(--acc);margin-bottom:0}#club #dismiss{font-size:22px;padding:4px 12px}
-@media(max-width:760px){#intro.panel{background:linear-gradient(90deg,#090e1ee8,#0b11234d)}#hud{display:none}#minibar{left:6px;top:7px;right:6px;max-width:none;justify-content:flex-end}#tools{flex:1;justify-content:center}#minibarToggle{font-size:12px;padding:0 8px}#tools button,#tools select{padding:8px;font-size:12px}#club{padding:14px}.brand{font-size:9px;gap:9px}#places{top:65px}#club nav button{padding:8px 6px}#gList{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#intro.panel{background:linear-gradient(90deg,#090e1ee8,#0b11234d)}#hud{display:none}#minibar{left:6px;top:7px;right:6px;max-width:none;justify-content:flex-end}#tools{flex:1;justify-content:center}#minibarToggle{font-size:12px;padding:0 8px}#tools button,#tools select{padding:8px;font-size:12px}#club{padding:14px}.brand{font-size:9px;gap:9px}#places{width:min(290px,100%)}#club nav button{padding:8px 6px}#gList{grid-template-columns:1fr 1fr}}
 @media(max-height:530px){#intro h1{font-size:52px;margin:16px 0}#intro #tag{display:none}#launch{width:100%;grid-template-columns:repeat(2,minmax(0,220px))}#launch button{font-size:13px;padding:10px}#track{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #quick[hidden],#tools:not(.more) #fps{display:none}
@@ -214,8 +220,8 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
   <select id="quality" aria-label="Render quality" title="Render quality · Auto adjusts resolution to frame rate"><option value="auto">Auto quality</option><option value="eco">Battery saver</option><option value="high">High detail</option></select>
   <select id="dist" aria-label="View distance"><option value="160">Near view</option><option value="256">Medium view</option><option value="384">Far view</option></select>
 </div>
-</div>
 <div id="places" class="panel"></div>
+</div>
 <div id="mapbox" class="panel" role="region" aria-labelledby="mapTitle"><header id="maphead"><h2 id="mapTitle">Campus map</h2><button id="mapClose" type="button">Close</button></header><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Choose a spot to fly there.</div></div>
 <div id="intro" class="panel show">
 <div class="brand"><svg width="38" height="30" viewBox="0 0 38 30" fill="currentColor"><path d="M0 28 10 2h7L7 28zm11 0L21 2h7L18 28zm11 0L32 2h6L28 28z"/></svg> NIT AGARTALA <i></i> WINTER SERIES</div>
@@ -267,7 +273,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
 <button id="playPrompt"></button>
 <div id="gStart" class="panel"><h2 id="gTitle"></h2><p id="gDesc"></p><div class="lv"><button data-lv="0">Easy</button><button data-lv="1">Normal</button><button data-lv="2">Hard</button></div><button id="gCancel">Not now</button></div>
 <div id="gOver" class="panel"><h2 id="gOverT"></h2><p id="gOverP"></p><div><button id="gAgain">Play again</button><button id="gOut">Leave</button></div></div>
-<div id="games" class="panel"><h2>Games on campus</h2><p>Nine games at five venues. Pick one to go there and play.</p><div id="gList"></div></div>
+<div id="games" class="panel"><header class="gamesHeader"><h2>Games on campus</h2><button id="gamesClose" type="button">Close</button></header><p>Nine games at five venues. Pick one to go there and play.</p><div id="gList"></div></div>
 <div id="fade"></div><div id="cap"><b></b><span></span></div><div id="toast"></div><button id="tourStop">End tour</button>
 <div id="touch"><div id="stick"><div id="knob"></div></div><div id="tbtn"><button id="tUp">Up</button><button id="tDown">Down</button></div></div>
 
@@ -1935,6 +1941,10 @@ function openClub(id='squad'){
  if(!club.open)club.showModal();page(id)
 }
 $('network').onclick=$('socialStart').onclick=()=>openClub();
+$('gamesClose').onclick=()=>{
+ toggleGames();
+ (tools.hidden?minibarToggle:$('bPlay')).focus();
+};
 $('dismiss').onclick=()=>club.close();
 $('more').onclick=()=>{const on=$('tools').classList.toggle('more');$('more').textContent=on?'Less':'More'};
 const minibarToggle=$('minibarToggle'), tools=$('tools'), hotbar=$('bar');

@@ -17,7 +17,8 @@ def integrate(s,root):
     sub('<div id="tools">', '''<div id="minibar">
   <button id="minibarToggle" type="button" aria-controls="tools bar" aria-expanded="true" aria-keyshortcuts="B" title="Hide controls (B)">Hide controls</button>
   <div id="tools"><button id="network" title="O">Online</button><button id="more">More</button>''')
-    sub('<div id="places"', '</div>\n<div id="places"')
+    sub('<div id="places" class="panel"></div>', '<div id="places" class="panel"></div>\n</div>')
+    sub('<h2>Games on campus</h2>', '<header class="gamesHeader"><h2>Games on campus</h2><button id="gamesClose" type="button">Close</button></header>')
     sub('    <kbd>Esc</kbd>', '    <kbd>B</kbd><span>Hide or show the toolbar and block hotbar</span>\n    <kbd>Esc</kbd>')
     sub("!(ev==='keydown'&&e.repeat)", "!(ev==='keydown'&&(e.repeat||minibarShortcut(e)))")
     sub('function status(t)',src('club.js')+'\nfunction status(t)')
