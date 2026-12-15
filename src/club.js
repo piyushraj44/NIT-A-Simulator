@@ -17,6 +17,22 @@ function openClub(id='squad'){
 $('network').onclick=$('socialStart').onclick=()=>openClub();
 $('dismiss').onclick=()=>club.close();
 $('more').onclick=()=>{const on=$('tools').classList.toggle('more');$('more').textContent=on?'Less':'More'};
+const minibarToggle=$('minibarToggle'), tools=$('tools'), hotbar=$('bar');
+function minibarShortcut(e){
+ return e.code==='KeyB'&&!e.repeat&&!e.defaultPrevented&&!e.isComposing
+  &&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey
+  &&!(e.target instanceof HTMLElement&&(e.target.isContentEditable||e.target.closest('input,textarea,select')));
+}
+function toggleMinibar(){
+ const expanded=tools.hidden;
+ const restoreFocus=!expanded&&(tools.contains(document.activeElement)||hotbar.contains(document.activeElement));
+ tools.hidden=hotbar.hidden=!expanded;
+ minibarToggle.setAttribute('aria-expanded',String(expanded));
+ minibarToggle.textContent=expanded?'Hide controls':'Show controls';
+ minibarToggle.title=minibarToggle.textContent+' (B)';
+ if(restoreFocus)minibarToggle.focus();
+}
+minibarToggle.onclick=toggleMinibar;
 for(const b of club.querySelectorAll('[data-page]'))b.onclick=()=>page(b.dataset.page);
 for(const id of ['nick','department','hall','jersey','hair'])if(preference(id))$(id).value=preference(id);
 const invited=new URLSearchParams(location.search).get('room');

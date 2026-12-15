@@ -14,7 +14,12 @@ def integrate(s,root):
     sub('</style>',src('club.css')+'</style>')
     s=s[:s.index('<div id="intro"')]+src('club.html')+s[s.index('<div id="keys">'):]
     sub('</div>\n</div>\n<div id="gHud">','</div>\n</details></div>'+src('lobby.html')+'<div id="gHud">')
-    sub('<div id="tools">','<div id="tools"><button id="network" title="O">Online</button><button id="more">More</button>')
+    sub('<div id="tools">', '''<div id="minibar">
+  <button id="minibarToggle" type="button" aria-controls="tools bar" aria-expanded="true" aria-keyshortcuts="B" title="Hide controls (B)">Hide controls</button>
+  <div id="tools"><button id="network" title="O">Online</button><button id="more">More</button>''')
+    sub('<div id="places"', '</div>\n<div id="places"')
+    sub('    <kbd>Esc</kbd>', '    <kbd>B</kbd><span>Hide or show the toolbar and block hotbar</span>\n    <kbd>Esc</kbd>')
+    sub("!(ev==='keydown'&&e.repeat)", "!(ev==='keydown'&&(e.repeat||minibarShortcut(e)))")
     sub('function status(t)',src('club.js')+'\nfunction status(t)')
     sub("function panelOpen(){return ","function panelOpen(){return club.open||")
     sub("if(e.target.tagName==='SELECT')return;", """if(club.open)return;
@@ -22,7 +27,13 @@ def integrate(s,root):
   if(current&&e.code==='Escape'){quitLive();return}
   if(current&&!game)return;
   if(!game&&ready&&(e.code==='KeyO'||e.code==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();openClub(e.code==='Enter'?'messages':'squad');return}
-  if($('intro').classList.contains('show'))return;""")
+  if($('intro').classList.contains('show'))return;
+  if(e.code==='KeyB'){
+    if(started&&minibarShortcut(e)&&$('minibarToggle').getClientRects().length){
+      e.preventDefault();toggleMinibar();
+    }
+    return;
+  }""")
     sub('function endGame(quiet){const G=game;',"""function endGame(quiet){if(current){quitLive();return}$('gOut').textContent='Leave court';const G=game;""")
     sub("if(game)startGame(game.v,game.lv)","if(game&&!current)startGame(game.v,game.lv)")
     sub('else if(started&&!panelOpen()||started&&isTouch)update(dt);','else if(started&&!panelOpen()&&!current&&terrainReady())update(dt);')
