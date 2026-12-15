@@ -34,6 +34,9 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 #places button:hover,#places button:focus-visible{background:rgba(255,255,255,.1)}
 #places small{color:var(--dim);display:block;font-size:12px}
 #mapbox{left:50%;top:50%;transform:translate(-50%,-50%);padding:10px;width:min(92vw,86vh);}
+#maphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+#maphead h2{font:inherit;font-weight:800;margin:0}
+#mapClose{background:var(--pan);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px}
 #mapwrap{position:relative;width:100%;aspect-ratio:1856/1984;overflow:hidden;border-radius:8px;cursor:crosshair}
 #mapwrap img{width:100%;height:100%;display:block}
 #me{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid var(--acc);transform-origin:50% 66%;filter:drop-shadow(0 0 2px #000)}
@@ -111,7 +114,7 @@ body.gaming.touch #gBtns{display:flex}body.gaming.touch #gHelp{display:none}
   <button id="bFly" class="on" title="F">Flying</button>
   <button id="bNight" title="N">Day</button>
   <button id="bTex" class="on" title="T">Textures</button>
-  <button id="bMap" title="M">Map</button>
+  <button id="bMap" title="M" aria-controls="mapbox" aria-expanded="false">Map</button>
   <button id="bPlaces" title="P">Places</button>
   <button id="bTour" title="V">Tour</button>
   <button id="bShare" title="L">Share spot</button>
@@ -120,7 +123,7 @@ body.gaming.touch #gBtns{display:flex}body.gaming.touch #gHelp{display:none}
   <select id="dist" aria-label="View distance"><option value="160">Near view</option><option value="256">Medium view</option><option value="384">Far view</option></select>
 </div>
 <div id="places" class="panel"></div>
-<div id="mapbox" class="panel"><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Click anywhere on the map to fly there. Press M to close.</div></div>
+<div id="mapbox" class="panel" role="region" aria-labelledby="mapTitle"><header id="maphead"><h2 id="mapTitle">Campus map</h2><button id="mapClose" type="button">Close</button></header><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Click anywhere on the map to fly there. Press M to close.</div></div>
 <div id="intro" class="panel show">
   <h1>NIT Agartala, in your browser</h1>
   <p>The whole campus from the NIT Agartala Minecraft world, about 1.9 by 2 km at one block per metre. Fly over it, walk the roads, and step inside the Library, the hostels and the auditoriums.</p>
@@ -759,6 +762,11 @@ addEventListener('keydown',e=>{
   if(game){gameKey(e);return}
   if(e.code==='Escape'&&$('gStart').classList.contains('show')){$('gStart').classList.remove('show');return}
   if(!started)return;
+  if((e.code==='Escape'||e.code==='KeyM')&&$('mapbox').classList.contains('show')){
+    if(!e.repeat){e.preventDefault();dismissMap()}
+    return;
+  }
+  if(e.code==='KeyM'&&e.repeat)return;
   if(e.code==='KeyF')toggleFly();
   else if(e.code==='KeyM')toggleMap();
   else if(e.code==='KeyP')togglePlaces();
@@ -800,12 +808,21 @@ for(const[id,set]of[['tUp',v=>tUp=v],['tDown',v=>tDown=v]]){const b=$(id);b.addE
 
 // ---------- panels ----------
 function panelOpen(){return $('places').classList.contains('show')||$('mapbox').classList.contains('show')||$('intro').classList.contains('show')||$('gStart').classList.contains('show')||$('gOver').classList.contains('show')}
-function closePanels(){for(const id of['places','mapbox'])$(id).classList.remove('show');$('bPlaces').classList.remove('on');$('bMap').classList.remove('on')}
+function closePanels(){for(const id of['places','mapbox'])$(id).classList.remove('show');$('bPlaces').classList.remove('on');$('bMap').classList.remove('on');$('bMap').setAttribute('aria-expanded','false')}
 function showIntro(v){$('intro').classList.toggle('show',v);if(v)$('go').textContent='Back to campus'}
 function toggleFly(){player.fly=!player.fly;player.v.set(0,0,0);if(player.fly)player.p.y+=EYE;else player.p.y-=EYE;$('bFly').textContent=player.fly?'Flying':'Walking';$('bFly').classList.toggle('on',player.fly)}
 function toggleNight(){tod=(tod+1)%TIMES.length;applyTime()}
 window.nitaView=(x,y,z,yaw=0,pitch=0,fly=true,t)=>{if(fly!==player.fly)toggleFly();player.p.set(x,y,z);player.v.set(0,0,0);player.yaw=yaw;player.pitch=pitch;if(t!=null){tod=t;applyTime()}started=true;showIntro(false);closePanels()};
-function toggleMap(){const m=$('mapbox'),s=!m.classList.contains('show');closePanels();m.classList.toggle('show',s);$('bMap').classList.toggle('on',s);if(s&&locked)document.exitPointerLock()}
+function dismissMap(){closePanels();$('bMap').focus()}
+function toggleMap(){
+  if($('mapbox').classList.contains('show')){dismissMap();return}
+  closePanels();
+  $('mapbox').classList.add('show');
+  $('bMap').classList.add('on');
+  $('bMap').setAttribute('aria-expanded','true');
+  if(locked)document.exitPointerLock();
+  $('mapClose').focus();
+}
 function togglePlaces(){const m=$('places'),s=!m.classList.contains('show');closePanels();m.classList.toggle('show',s);$('bPlaces').classList.toggle('on',s);if(s&&locked)document.exitPointerLock()}
 // ---------- tour, share links, photo mode ----------
 const ART_URL='https://claude.ai/artifact/YRX9PVP34aZWSSxMqMAjK2';
@@ -1127,6 +1144,7 @@ function teleport(x,y,z,fly){
   player.p.set(x+0.5,y,z+0.5);player.v.set(0,0,0);
   closePanels();if(!isTouch)lockMouse();
 }
+$('mapClose').addEventListener('click',dismissMap);
 $('mapwrap').addEventListener('click',e=>{
   const r=e.currentTarget.getBoundingClientRect();
   const x=X0+(e.clientX-r.left)/r.width*(W.x1-X0+1),z=Z0+(e.clientY-r.top)/r.height*(W.z1-Z0+1);
