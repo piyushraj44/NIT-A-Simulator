@@ -808,7 +808,6 @@ window.nitaView=(x,y,z,yaw=0,pitch=0,fly=true,t)=>{if(fly!==player.fly)toggleFly
 function toggleMap(){const m=$('mapbox'),s=!m.classList.contains('show');closePanels();m.classList.toggle('show',s);$('bMap').classList.toggle('on',s);if(s&&locked)document.exitPointerLock()}
 function togglePlaces(){const m=$('places'),s=!m.classList.contains('show');closePanels();m.classList.toggle('show',s);$('bPlaces').classList.toggle('on',s);if(s&&locked)document.exitPointerLock()}
 // ---------- tour, share links, photo mode ----------
-const ART_URL='https://claude.ai/artifact/YRX9PVP34aZWSSxMqMAjK2';
 const SHOTS=[
   {t:'Main Gate',s:'Gate No. 1, Jirania. The clock dome over the way in',a:[656,96,1735],b:[656,84,1668],l:[656,80,1633],tod:1},
   {t:'Knowledge Park',s:'The fountain, the statue and the Administrative Block',a:[548,98,1190],b:[580,86,1222],l:[593,80,1262],tod:1},
@@ -859,7 +858,7 @@ function parseSpot(h){const m=/^at-(\d+)-(\d+)-(\d+)-(\d+)-(\d+)-(day|sunset|nig
 function goSpot(s){if(s.fly!==player.fly)toggleFly();player.p.set(s.x,s.y,s.z);player.v.set(0,0,0);player.yaw=s.yaw;player.pitch=s.pitch;tod=s.tod;applyTime()}
 async function shareSpot(){
   const name=spotName();try{history.replaceState(null,'','#'+name)}catch(e){try{location.hash=name}catch(e2){}}
-  const url=ART_URL+'#'+name;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+  const url=location.origin+location.pathname+'#'+name;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
   toast((ok?'Link copied. Anyone who opens it lands right here, facing the same way, at the same time of day.':'Copy this link to send someone to this exact spot:')+`<input readonly value="${esc(url)}">`,ok?4200:12000);
   const inp=$('toast').querySelector('input');if(!ok&&inp){inp.focus();inp.select()}
   if(locked)document.exitPointerLock();
