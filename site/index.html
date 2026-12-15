@@ -143,7 +143,13 @@ button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:2px 
 #track{margin:16px 0 6px;height:3px;background:#ffffff28;width:min(340px,100%)}#track div{height:100%;background:var(--acc);transition:width .25s;width:0}
 #status{margin:0;color:#d0d6df}#guide{margin-top:14px;max-width:540px;color:#cbd3df;font-size:13px}#guide[open]{background:#0d1520;padding:16px;border-radius:8px;position:absolute;bottom:4vh;right:4vw;width:90vw;max-height:85vh;overflow:auto}
 body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#playPrompt,#terrain,#ticker),body:has(#mapbox.show) #toast,body:has(dialog[open]) :is(#tools,#touch,#bar,#cross){display:none!important}
-#tools{max-width:75vw;gap:4px;z-index:3;background:#090f19de;padding:5px;border-radius:10px}
+#minibar{position:fixed;top:12px;right:12px;z-index:3;display:flex;align-items:flex-start;gap:6px;max-width:75vw}
+#tools{position:static;max-width:none;gap:4px;background:#090f19de;padding:5px;border-radius:10px}
+#minibarToggle{order:1;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 11px;background:#101721f5;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:700 13px "Segoe UI",Arial,sans-serif}
+#minibarToggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#minibarToggle[aria-expanded="false"]::after{transform:rotate(135deg)}
+#minibarToggle:hover{color:var(--acc);border-color:var(--acc)}
+#tools[hidden],#bar[hidden],body.clean #minibar,body:has(:is(#intro,#mapbox,#games,#gStart,#gOver).show,dialog[open]) #minibarToggle{display:none}
 #tools button,#tools select{padding:9px 12px;border:0;font-size:13px;background:transparent}#tools button.on,#tools #bFest.on{background:#283548;color:var(--acc)}
 #tools:not(.more) :is(#bPhoto,#bShare,#bFest,#bNight,#bTex,#bTour,select){display:none}
 #hud,#bar,#gHud,#gHelp,#gMsg,.panel,#gStart,#gOver,#toast{background:#0c121ef2;border-radius:10px;border:1px solid #ffffff26;box-shadow:0 12px 40px #0003}
@@ -161,7 +167,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
 #club button:hover,#tools button:hover,#launch button:enabled:hover,.panel button:hover,#gList button:hover{background:#fff!important;color:#121822!important}
 #ticker,#terrain{position:fixed;left:50%;transform:translateX(-50%);bottom:15%;padding:10px 18px;background:#0b111fee;border-radius:6px;z-index:12;text-align:center;pointer-events:none;letter-spacing:.5px}#terrain{top:25%;bottom:auto}
 #club footer{color:var(--acc);margin-bottom:0}#club #dismiss{font-size:22px;padding:4px 12px}
-@media(max-width:760px){#intro.panel{background:linear-gradient(90deg,#090e1ee8,#0b11234d)}#hud{display:none}#tools{left:6px;top:7px;bottom:auto;right:6px;max-width:none;justify-content:center}#tools button,#tools select{padding:8px;font-size:12px}#club{padding:14px}.brand{font-size:9px;gap:9px}#places{top:65px}#club nav button{padding:8px 6px}#gList{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#intro.panel{background:linear-gradient(90deg,#090e1ee8,#0b11234d)}#hud{display:none}#minibar{left:6px;top:7px;right:6px;max-width:none;justify-content:flex-end}#tools{flex:1;justify-content:center}#minibarToggle{font-size:12px;padding:0 8px}#tools button,#tools select{padding:8px;font-size:12px}#club{padding:14px}.brand{font-size:9px;gap:9px}#places{top:65px}#club nav button{padding:8px 6px}#gList{grid-template-columns:1fr 1fr}}
 @media(max-height:530px){#intro h1{font-size:52px;margin:16px 0}#intro #tag{display:none}#launch{width:100%;grid-template-columns:repeat(2,minmax(0,220px))}#launch button{font-size:13px;padding:10px}#track{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #quick[hidden],#tools:not(.more) #fps{display:none}
@@ -192,7 +198,9 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
 <div id="hud"><b>NIT Agartala</b><span id="pos">Loading…</span><div id="near"></div><div id="bearing"></div></div>
 <div id="cross"></div>
 <div id="bar"></div>
-<div id="tools"><button id="network" title="O">Online</button><button id="more">More</button>
+<div id="minibar">
+  <button id="minibarToggle" type="button" aria-controls="tools bar" aria-expanded="true" aria-keyshortcuts="B" title="Hide controls (B)">Hide controls</button>
+  <div id="tools"><button id="network" title="O">Online</button><button id="more">More</button>
   <button id="bPlay" title="G">Games</button>
   <button id="bFly" class="on" title="F">Flying</button>
   <button id="bNight" title="N">Day</button>
@@ -205,6 +213,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
   <button id="bFest" title="X">Festive</button>
   <select id="quality" aria-label="Render quality" title="Render quality · Auto adjusts resolution to frame rate"><option value="auto">Auto quality</option><option value="eco">Battery saver</option><option value="high">High detail</option></select>
   <select id="dist" aria-label="View distance"><option value="160">Near view</option><option value="256">Medium view</option><option value="384">Far view</option></select>
+</div>
 </div>
 <div id="places" class="panel"></div>
 <div id="mapbox" class="panel" role="region" aria-labelledby="mapTitle"><header id="maphead"><h2 id="mapTitle">Campus map</h2><button id="mapClose" type="button">Close</button></header><div id="mapwrap"><img id="mapimg" src="map.jpg" alt="Top view of the campus" draggable="false"><div id="me"></div></div><div id="maptip">Choose a spot to fly there.</div></div>
@@ -225,6 +234,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
     <kbd>G / E</kbd><span>Games: badminton, table tennis, basketball, penalties, swimming, the gym, cricket and volleyball. E plays the one you are standing at</span>
     <kbd>X</kbd><span>Christmas lights, snow and glow on or off</span>
     <kbd>V / L / H</kbd><span>Sunset tour, copy a link to this exact spot, hide the controls for a photo</span>
+    <kbd>B</kbd><span>Hide or show the toolbar and block hotbar</span>
     <kbd>Esc</kbd><span>Free the mouse</span>
   </div>
   <div id="credit">World from <a href="https://github.com/pragyaangaur/NIT-Agartala-Minecraft">pragyaangaur/NIT-Agartala-Minecraft</a> (MIT). Map data © OpenStreetMap contributors, footprints from Microsoft Global ML Building Footprints (ODbL). Not affiliated with Mojang, Microsoft or NIT Agartala.</div>
@@ -875,6 +885,12 @@ addEventListener('keydown',e=>{
   if(current&&!game)return;
   if(!game&&ready&&(e.code==='KeyO'||e.code==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();openClub(e.code==='Enter'?'messages':'squad');return}
   if($('intro').classList.contains('show'))return;
+  if(e.code==='KeyB'){
+    if(started&&minibarShortcut(e)&&$('minibarToggle').getClientRects().length){
+      e.preventDefault();toggleMinibar();
+    }
+    return;
+  }
   keys[e.code]=true;
   if(game){gameKey(e,true);return}
   if(e.code==='Escape'&&($('gStart').classList.contains('show')||$('games').classList.contains('show'))){$('gStart').classList.remove('show');$('games').classList.remove('show');return}
@@ -989,7 +1005,7 @@ function stepTour(dt){
   if(tour.t>D-1.2&&$('cap').classList.contains('on'))capt('','');
   if(tour.t>=D){tour.ph='wait';nextShot()}
 }
-for(const ev of['keydown','pointerdown'])addEventListener(ev,e=>{if(tour&&e.target.id!=='tourStop'&&!(ev==='keydown'&&e.repeat)){if(ev==='keydown'||e.target===canvas)endTour()}},true);
+for(const ev of['keydown','pointerdown'])addEventListener(ev,e=>{if(tour&&e.target.id!=='tourStop'&&!(ev==='keydown'&&(e.repeat||minibarShortcut(e)))){if(ev==='keydown'||e.target===canvas)endTour()}},true);
 $('tourStop').addEventListener('click',endTour);
 function toast(html,ms=3200){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),ms)}
 function spotName(){const p=player.p,yd=Math.round(((player.yaw*180/Math.PI)%360+360)%360),pd=Math.round(player.pitch*180/Math.PI)+90;
@@ -1921,6 +1937,22 @@ function openClub(id='squad'){
 $('network').onclick=$('socialStart').onclick=()=>openClub();
 $('dismiss').onclick=()=>club.close();
 $('more').onclick=()=>{const on=$('tools').classList.toggle('more');$('more').textContent=on?'Less':'More'};
+const minibarToggle=$('minibarToggle'), tools=$('tools'), hotbar=$('bar');
+function minibarShortcut(e){
+ return e.code==='KeyB'&&!e.repeat&&!e.defaultPrevented&&!e.isComposing
+  &&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey
+  &&!(e.target instanceof HTMLElement&&(e.target.isContentEditable||e.target.closest('input,textarea,select')));
+}
+function toggleMinibar(){
+ const expanded=tools.hidden;
+ const restoreFocus=!expanded&&(tools.contains(document.activeElement)||hotbar.contains(document.activeElement));
+ tools.hidden=hotbar.hidden=!expanded;
+ minibarToggle.setAttribute('aria-expanded',String(expanded));
+ minibarToggle.textContent=expanded?'Hide controls':'Show controls';
+ minibarToggle.title=minibarToggle.textContent+' (B)';
+ if(restoreFocus)minibarToggle.focus();
+}
+minibarToggle.onclick=toggleMinibar;
 for(const b of club.querySelectorAll('[data-page]'))b.onclick=()=>page(b.dataset.page);
 for(const id of ['nick','department','hall','jersey','hair'])if(preference(id))$(id).value=preference(id);
 const invited=new URLSearchParams(location.search).get('room');
