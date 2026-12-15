@@ -15,6 +15,10 @@ function openClub(id='squad'){
  if(!club.open)club.showModal();page(id)
 }
 $('network').onclick=$('socialStart').onclick=()=>openClub();
+$('gamesClose').onclick=()=>{
+ toggleGames();
+ (tools.hidden?minibarToggle:$('bPlay')).focus();
+};
 $('dismiss').onclick=()=>club.close();
 $('more').onclick=()=>{const on=$('tools').classList.toggle('more');$('more').textContent=on?'Less':'More'};
 const minibarToggle=$('minibarToggle'), tools=$('tools'), hotbar=$('bar');
