@@ -10,7 +10,7 @@ button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:2px 
 #launch{width:min(340px,100%);display:grid;gap:8px}
 #launch button,#club button,.panel button,#tools button,#tools select,#gList button,#gStart button,#gOver button,#gLeave,#gBtns button{font:700 14px "Segoe UI",Arial,sans-serif;background:#1b2330eb;border:1px solid #ffffff25;border-radius:7px;color:#fff;padding:10px 15px;height:auto}
 #launch button{text-align:left;padding:14px 19px;font-size:16px}#launch button:after{content:'↗';float:right}
-#launch #go,#club button.primary,#tools #bPlay,#tools #network,#gAgain,#gBtns .p,#club nav .active{color:#0b1118;background:var(--acc);border-color:transparent}
+#launch #go,#club button.primary,#tools button#bPlay,#tools #network,#gAgain,#gBtns .p,#club nav .active{color:#0b1118;background:var(--acc);border-color:transparent}
 #launch button:disabled{opacity:.48;cursor:wait}
 #launch #go2{background:transparent;border:0;padding:8px 0;color:#fff;font-size:14px}
 #track{margin:16px 0 6px;height:3px;background:#ffffff28;width:min(340px,100%)}#track div{height:100%;background:var(--acc);transition:width .25s;width:0}
@@ -25,7 +25,7 @@ body:has(:is(#intro.show,#mapbox.show)) :is(#tools,#hud,#touch,#cross,#bar,#play
 #minibarToggle[aria-expanded="false"]::after{transform:rotate(135deg)}
 #minibarToggle:hover{color:var(--acc);border-color:var(--acc)}
 #tools[hidden],#bar[hidden],body.clean #minibarToggle,body:has(:is(#intro,#mapbox,#gStart,#gOver).show,dialog[open]) #minibarToggle{display:none}
-#tools button,#tools select{padding:9px 12px;border:0;font-size:13px;background:transparent}#tools button.on,#tools #bFest.on{background:#283548;color:var(--acc)}
+#tools button,#tools select{padding:9px 12px;border:0;font-size:13px;background:transparent}#tools button.on,#tools button#bFest.on{background:#283548;color:var(--acc)}
 #tools:not(.more) :is(#bPhoto,#bShare,#bFest,#bNight,#bTex,#bTour,select){display:none}
 #hud,#bar,#gHud,#gHelp,#gMsg,.panel,#gStart,#gOver,#toast{background:#0c121ef2;border-radius:10px;border:1px solid #ffffff26;box-shadow:0 12px 40px #0003}
 #hud{padding:11px 16px;border-left:3px solid var(--acc);max-width:24vw}#hud b{letter-spacing:.035em}#pos{display:none}#bar{opacity:.3;transition:opacity .2s}#bar:hover,#bar.reveal{opacity:1}
