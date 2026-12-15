@@ -64,6 +64,8 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 #cap span{display:block;font:600 clamp(15px,2.4vw,19px)/1.4 Archivo,sans-serif;color:#ffe3c2;margin-top:6px}
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100vw - 24px);text-align:center}
 #toast.on{opacity:1}
+#toast.on:has(input){z-index:10}
+#toast:not(.on) input{visibility:hidden}
 #toast input{display:block;width:min(420px,80vw);margin-top:8px;font:13px system-ui,sans-serif;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);pointer-events:auto;user-select:text;-webkit-user-select:text}
 body.clean #hud,body.clean #tools,body.clean #bar,body.clean #cross,body.clean #touch{display:none!important}
 #tourStop{position:fixed;right:12px;top:12px;display:none;background:var(--pan);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 14px;font:600 14px Archivo,sans-serif;color:var(--ink)}
